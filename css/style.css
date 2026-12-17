@@ -1,0 +1,631 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   4.3 · CSS Custom Properties — light-mode defaults on :root
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --bg-primary:    #f0f2f5;
+  --bg-secondary:  #ffffff;
+  --bg-widget:     #ffffff;
+  --text-primary:  #1a1a1a;
+  --text-secondary:#555555;
+  --accent:        #4a6cf7;
+  --accent-hover:  #3a5ce6;
+  --border:        #d0d0d0;
+  --shadow:        0 2px 8px rgba(0, 0, 0, .08);
+  --danger:        #d93025;
+  --success:       #1e8e3e;
+  --warning-bg:    #fff3cd;
+  --warning-border:#ffc107;
+  --warning-text:  #664d03;
+
+  /* Spacing scale */
+  --space-xs: .25rem;
+  --space-sm: .5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  /* Typography */
+  --font-base: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --radius:    .5rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   4.4 · Dark-mode token overrides  ([data-theme="dark"])
+   ═══════════════════════════════════════════════════════════════════════════ */
+[data-theme="dark"] {
+  --bg-primary:    #121212;
+  --bg-secondary:  #1e1e1e;
+  --bg-widget:     #242424;
+  --text-primary:  #e8e8e8;
+  --text-secondary:#aaaaaa;
+  --accent:        #7b9cff;
+  --accent-hover:  #9bb1ff;
+  --border:        #333333;
+  --shadow:        0 2px 8px rgba(0, 0, 0, .4);
+  --danger:        #f28b82;
+  --success:       #81c995;
+  --warning-bg:    #3a2f00;
+  --warning-border:#f9a825;
+  --warning-text:  #ffe082;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Global reset & base
+   ═══════════════════════════════════════════════════════════════════════════ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-base);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background-color .25s ease, color .25s ease;
+}
+
+/* Screen-reader-only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   4.6 · Header
+   ═══════════════════════════════════════════════════════════════════════════ */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: background-color .25s ease, border-color .25s ease;
+}
+
+.app-header__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: .01em;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   4.5 · Dashboard grid layout
+   Two columns on wide viewports; single column below 768 px
+   Left col: Greeting + Timer   |   Right col: Todo + Links
+   ═══════════════════════════════════════════════════════════════════════════ */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Left column: Greeting (#1) and Timer (#2) stack naturally.
+     Right column: Todo (#3) and Links (#4) stack naturally.
+     Both columns share the same two-column tracks automatically because the
+     sections are added in source order: 1, 2, 3, 4. */
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   4.6 · Widget cards
+   ═══════════════════════════════════════════════════════════════════════════ */
+.widget {
+  background: var(--bg-widget);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-lg);
+  transition: background-color .25s ease, border-color .25s ease;
+}
+
+.widget__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ─── Typography ─────────────────────────────────────────────────────────── */
+h1, h2, h3 {
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+p, label, span {
+  color: var(--text-primary);
+}
+
+/* ─── Buttons ────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: .45rem .9rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-family: var(--font-base);
+  font-size: .875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease,
+              box-shadow .15s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background: var(--bg-primary);
+}
+
+.btn--danger {
+  background: transparent;
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.btn--danger:hover:not(:disabled) {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn--icon {
+  padding: .4rem .5rem;
+  background: transparent;
+  border: none;
+  font-size: 1.15rem;
+  line-height: 1;
+  border-radius: var(--radius);
+  color: var(--text-primary);
+}
+
+.btn--icon:hover {
+  background: var(--bg-primary);
+}
+
+.btn--sm {
+  padding: .25rem .6rem;
+  font-size: .8rem;
+}
+
+.btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+/* ─── Inputs & selects ───────────────────────────────────────────────────── */
+input[type="text"],
+input[type="url"],
+input[type="number"],
+select,
+textarea {
+  display: block;
+  width: 100%;
+  padding: .45rem .75rem;
+  font-family: var(--font-base);
+  font-size: .9rem;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color .15s ease, box-shadow .15s ease,
+              background-color .25s ease;
+  appearance: none;
+}
+
+input[type="text"]:focus,
+input[type="url"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(74, 108, 247, .2);
+}
+
+input:disabled,
+select:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* Select arrow */
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23555'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .6rem center;
+  padding-right: 2rem;
+}
+
+/* ─── Form groups ────────────────────────────────────────────────────────── */
+.form-group {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.form-group input,
+.form-group select {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Toast notifications  (UIController.showNotification)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.notification {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  padding: .75rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  box-shadow: var(--shadow);
+  font-size: .9rem;
+  max-width: 20rem;
+  opacity: 0;
+  transform: translateY(.5rem);
+  transition: opacity .25s ease, transform .25s ease;
+  pointer-events: none;
+  border: 1px solid var(--border);
+}
+
+.notification--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.notification--success {
+  background: var(--success);
+  color: #fff;
+  border-color: var(--success);
+}
+
+.notification--error {
+  background: var(--danger);
+  color: #fff;
+  border-color: var(--danger);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Warning banner  (UIController.showBanner)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.warning-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  width: 100%;
+  box-sizing: border-box;
+  padding: .6rem var(--space-lg);
+  background: var(--warning-bg);
+  border-bottom: 2px solid var(--warning-border);
+  color: var(--warning-text);
+  font-size: .875rem;
+}
+
+.warning-banner__close {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: inherit;
+  padding: 0 .25rem;
+}
+
+.warning-banner__close:hover {
+  opacity: .7;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Inline field errors  (UIController.showError)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.error {
+  display: block;
+  margin-top: .2rem;
+  font-size: .8rem;
+  color: var(--danger);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Theme-toggle icon  (ThemeModule swaps the emoji via JS in task 5)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.theme-toggle__icon {
+  display: block;
+  pointer-events: none;
+  font-size: 1.1rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Utility
+   ═══════════════════════════════════════════════════════════════════════════ */
+.hidden {
+  display: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Greeting Panel  (populated by task 6)
+   ═══════════════════════════════════════════════════════════════════════════ */
+#greeting-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.greeting__message {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  /* Reset h1 margin so the flex gap controls spacing */
+  margin: 0;
+}
+
+.greeting__time {
+  font-size: 3rem;
+  font-weight: 300;
+  letter-spacing: -.02em;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.greeting__date {
+  font-size: .95rem;
+  color: var(--text-secondary);
+}
+
+.greeting__name-form {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+  align-items: center;
+}
+
+.greeting__name-form input {
+  max-width: 14rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Focus Timer  (populated by task 7)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.timer__display {
+  font-size: 4rem;
+  font-weight: 300;
+  letter-spacing: -.03em;
+  color: var(--text-primary);
+  line-height: 1;
+  margin-bottom: var(--space-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.timer__controls {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-md);
+}
+
+.timer__duration-row {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.timer__duration-row input[type="number"] {
+  width: 5rem;
+  flex: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   To-Do List  (populated by task 8)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.todo__sort-row {
+  margin-top: var(--space-sm);
+}
+
+.todo__sort-row select {
+  font-size: .8rem;
+  padding: .3rem .6rem;
+}
+
+.task-list {
+  list-style: none;
+  margin-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: .5rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-primary);
+  transition: background-color .15s ease;
+}
+
+.task-item:hover {
+  background: var(--bg-secondary);
+}
+
+.task-item__checkbox {
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+.task-item__title {
+  flex: 1 1 0;
+  font-size: .9rem;
+  word-break: break-word;
+}
+
+.task-item.completed .task-item__title {
+  text-decoration: line-through;
+  opacity: .5;
+}
+
+/* Dim the entire completed row slightly */
+.task-item.completed {
+  opacity: .75;
+}
+
+.task-item__actions {
+  display: flex;
+  gap: var(--space-xs);
+  flex-shrink: 0;
+}
+
+/* Empty-state message when task list has no items */
+.task-list__empty {
+  padding: var(--space-md) 0;
+  color: var(--text-secondary);
+  font-size: .875rem;
+  text-align: center;
+  list-style: none;
+}
+
+/* Inline edit input inside a task row */
+.task-item__edit-input {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: .9rem;
+  padding: .2rem .4rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Quick Links  (populated by task 9)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.links-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.link-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: .4rem .8rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: .875rem;
+  font-family: var(--font-base);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+
+.link-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.link-btn__delete {
+  display: none;
+  position: absolute;
+  top: -.45rem;
+  right: -.45rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  font-size: .65rem;
+  line-height: 1.1rem;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--danger);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.link-btn:hover .link-btn__delete,
+.link-btn:focus-within .link-btn__delete {
+  display: block;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Responsive tweaks below 768 px
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+  .dashboard-grid {
+    padding: var(--space-md);
+    gap: var(--space-md);
+  }
+
+  .timer__display {
+    font-size: 3rem;
+  }
+
+  .greeting__time {
+    font-size: 2.25rem;
+  }
+}

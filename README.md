@@ -35,4 +35,4 @@ Tested against the latest stable versions of Chrome, Firefox, Edge, and Safari (
 
 ## Author
 
-**Muhamad Iqbal Ekaramadhan** — CodingCamp, December 2026
+**Muhamad Iqbal Eka Ramadhan** — CodingCamp, December 2026
